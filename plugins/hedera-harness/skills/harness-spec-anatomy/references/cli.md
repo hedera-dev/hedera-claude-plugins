@@ -61,6 +61,7 @@ Machine-level settings are environment variables, deliberately kept out of
 | `HEDERA_MIRROR_NODE` | Overrides the mirror node URL derived from the network |
 | `HEDERA_OPERATOR_ID` | A funded testnet account the app can sign with. DOCTOR checks it exists and has a balance |
 | `HEDERA_OPERATOR_KEY` | Its private key. Passed to the evaluator to import into the app, and scrubbed from every artifact. The harness never signs with it |
+| `PLAYWRIGHT_BROWSERS_PATH` | Where the browser lives, when it is not in Playwright's default cache. Both DOCTOR's check and what the sandboxed evaluator may read follow it |
 | `NO_COLOR` | Turns off colour. Already off when stdout is not a terminal |
 
 ## Requirements
@@ -71,6 +72,33 @@ Machine-level settings are environment variables, deliberately kept out of
 - Claude Code credentials — a subscription login or `ANTHROPIC_API_KEY`
 - Chromium for EVALUATE: `npx playwright install chromium`. DOCTOR says this if
   it is missing
+- macOS or Linux. EVALUATE sandboxes the judging agent and refuses to run
+  unsandboxed, so it needs seatbelt (macOS, already there) or bubblewrap
+  (Linux). A missing sandbox ends the run rather than downgrading it
+
+## Secrets
+
+Three separate things, and the harness reads none of them from a file. Worth
+asking about before a spec is written, because two of them decide whether a
+spec is runnable at all.
+
+**Claude Code credentials** — a subscription login, or `ANTHROPIC_API_KEY`
+exported in the shell.
+
+**The operator account**, for a spec that signs anything — `HEDERA_OPERATOR_ID`
+and `HEDERA_OPERATOR_KEY`, **exported in the shell** that runs `harness run`.
+The harness loads no `.env`, so the same key sitting in the project's `.env`
+does not reach it: DOCTOR reports "no wallet" with the key in the repo. The key
+is handed to the evaluator, which imports it into the running app in a real
+browser, so it wants a throwaway testnet account and never a mainnet key.
+
+**The app's own `.env`**, which the user writes before the first run. DOCTOR
+installs, builds and serves the untouched repo, so an app that cannot start
+without `.env` fails its baseline — and that failure names the command or the
+project, not the missing variable. Between runs, new variables arrive as lines
+in `.env.example`: the generator is refused writes to a real `.env`, so copying
+them across is the user's job, and an attempt that needs one keeps failing
+until they have.
 
 ## A first run, end to end
 

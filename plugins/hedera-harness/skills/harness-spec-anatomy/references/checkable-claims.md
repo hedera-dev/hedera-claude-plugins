@@ -120,5 +120,7 @@ Read the `because` against your sentence. Three outcomes worth acting on:
 | A claim you expected, absent | It needs interpretation. Fine if deliberate; otherwise sharpen the phrasing |
 | A check whose `because` only half-matches | One sentence carried two claims. Split the bullet |
 
-The checks land in `runs/<timestamp>/attempt-N/` alongside the verdict, so the
-same reading is available after the fact.
+The checklist itself is not kept as a file: DERIVE writes it to a scratch
+directory that is never copied into the run. What survives is the `derived`
+event in `events.jsonl`, and the judge's accounting of every item in each
+attempt's `verdict.json` — both readings, whether it held, and the evidence.

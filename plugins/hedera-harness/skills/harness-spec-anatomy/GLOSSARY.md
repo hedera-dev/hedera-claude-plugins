@@ -18,7 +18,8 @@ Written by `init` or `wizard`; editable by hand.
 reading a value, with no judgement. Data, never code. Carries `kind`
 (`chain` / `http` / `dom`), `path`, `field`, one `expect`, and `because` — the
 quoted phrase in the spec it came from. Identified as
-`chain:accounts/0.0.2:balance.balance`.
+`kind:path:field:expectation`, e.g. `chain:accounts/0.0.2:balance.balance:atLeast=1`
+— the expectation is part of the id, so changing it makes a different check.
 
 **Expectation** — the one assertion inside a check: `equals`, `matches` (a
 JavaScript pattern, so no inline flags), `contains`, or `atLeast`. There is no

@@ -77,9 +77,12 @@ do not exist when DERIVE runs, so they are judged rather than checked.
 operator?
 
 *Recommend:* if any do, confirm the user has a funded **ECDSA** testnet account
-and that `HEDERA_OPERATOR_ID` / `HEDERA_OPERATOR_KEY` are set — DOCTOR checks
-the account exists and has a balance, and fails the run before any agent
-starts if not. A read-only first feature avoids this entirely.
+and that `HEDERA_OPERATOR_ID` / `HEDERA_OPERATOR_KEY` are **exported in the
+shell** — the harness loads no `.env` of its own, so a key that lives only in
+the project's `.env` leaves DOCTOR reporting "no wallet". DOCTOR fails the run
+only when the account cannot be read at all; an empty one merely warns, and
+the run then fails at EVALUATE with nothing to sign. A read-only first feature
+avoids all of this.
 
 **7. Out of scope.** What should the generator deliberately not build?
 

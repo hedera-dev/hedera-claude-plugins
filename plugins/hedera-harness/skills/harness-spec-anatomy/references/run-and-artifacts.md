@@ -13,8 +13,8 @@ instead of forty minutes.
 | --- | --- |
 | git present, repo with a commit | — |
 | **working tree clean** | anything is uncommitted. The spec file itself is exempt when it lives in the repo |
-| browser | Chromium is missing — `npx playwright install chromium` |
-| wallet | `HEDERA_OPERATOR_ID` names an account that does not exist or has no balance |
+| browser | never — it warns, and EVALUATE fails later without one. `npx playwright install chromium` |
+| wallet | `HEDERA_OPERATOR_ID` names an account the mirror node cannot read. A balance under 5 ℏ only warns, with a faucet link |
 | `harness.yaml` exists | no config — run `harness init` or `harness wizard` |
 | each command's script exists | a `yarn x` / `npm run x` names a script absent from the manifest |
 | **baseline**: install, build, test on the untouched repo | the project was already broken |
